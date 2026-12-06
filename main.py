@@ -18,6 +18,7 @@ LINE = (
 def main() -> None:
     assert 1 <= len(LINE) <= 280, f"line must be 1-280 chars, got {len(LINE)}"
     assert "\n" not in LINE, "entry must be a single line"
+    assert LINE == LINE.strip(), "entry must not have leading/trailing whitespace"
     assert LINE.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
